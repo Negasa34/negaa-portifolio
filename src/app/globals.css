@@ -839,9 +839,23 @@ svg {
   background-size: auto, auto, cover;
 }
 
+.hero-portrait {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 36%;
+}
+
+.hero-photo-shade {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.28), transparent 28%, transparent 62%, rgba(8, 6, 4, 0.78));
+}
+
 .hero-frame-inner::before {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: 0;
   background-image:
     linear-gradient(rgba(212, 175, 55, 0.055) 1px, transparent 1px),
@@ -855,7 +869,7 @@ svg {
 .frame-topline,
 .frame-baseline {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;

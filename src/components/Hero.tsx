@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { profile } from "@/lib/data";
 
@@ -89,27 +90,24 @@ export default function Hero() {
         </div>
 
         <Reveal delay={220} className="hero-visual">
-          <div className="hero-frame" aria-hidden="true">
+          <div className="hero-frame">
             <div className="frame-corner frame-corner-tl" />
             <div className="frame-corner frame-corner-br" />
 
             <div className="hero-frame-inner">
+              <Image
+                src="/images/negasa-portrait.png"
+                alt="Portrait of Negasa Chala"
+                fill
+                priority
+                sizes="(max-width: 1100px) 400px, 430px"
+                className="hero-portrait"
+              />
+              <div className="hero-photo-shade" aria-hidden="true" />
+
               <div className="frame-topline">
                 <span>Portfolio</span>
                 <span>MMXXVI</span>
-              </div>
-
-              <div className="monogram-wrap">
-                <div className="monogram-ring">
-                  <span className="monogram">NC</span>
-                </div>
-                <p className="monogram-caption">Est. Ambo · Ethiopia</p>
-              </div>
-
-              <div className="frame-metarow">
-                <span>Full-Stack</span>
-                <span className="meta-divider" />
-                <span>AI Engineering</span>
               </div>
 
               <div className="frame-baseline">
