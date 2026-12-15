@@ -1,9 +1,11 @@
 import {
   BrainCircuit,
   Code2,
+  Database,
   GraduationCap,
   Laptop,
   Server,
+  Wrench,
   type LucideIcon
 } from "lucide-react";
 
@@ -39,28 +41,40 @@ export interface EducationItem {
   description: string;
 }
 
+export interface Certification {
+  title: string;
+  provider: string;
+  instructor: string;
+  duration: string;
+  completed: string;
+  certificateId: string;
+  verificationUrl: string;
+  image: string;
+}
+
 /**
  * Single source of truth for the portfolio content.
  *
- * CV: when a real PDF exists, place it at `public/cv/Negasa-Chala-CV.pdf`
- * and set `cv.available` to `true` and `cv.href` to the file path.
- * Until then the UI shows a clearly-labelled, disabled "CV coming soon"
- * control instead of a broken download link.
  */
 export const profile = {
   firstName: "Negasa",
   lastName: "Chala",
   fullName: "Negasa Chala",
-  role: "Full-Stack Web Developer & AI Engineer",
-  shortRole: "Full-Stack Developer & AI Engineer",
+  title: "Full-Stack Web Developer | AI Engineering Enthusiast",
+  role: "Full-Stack Web Developer & AI Engineering Enthusiast",
+  shortRole: "Full-Stack Developer · AI Engineering Enthusiast",
   university: "Ambo University",
-  program: "Computer Science Student",
+  department: "Computer Science",
+  academicLevel: "Third-Year Student",
+  program: "Third-Year Computer Science Student",
   location: "Ethiopia",
+  phones: ["+251 934 566 901", "+251 903 585 187"],
+  linkedin: "https://www.linkedin.com/in/negasa-chala-66a82b406",
   github: "https://github.com/Negaach1",
   githubHandle: "@Negaach1",
-  email: "chalanegasa83@gmail.com",
+  email: "chalanegasa82@gmail.com",
   cv: {
-    available: false,
+    available: true,
     href: "/cv/Negasa-Chala-CV.pdf",
     label: "Download CV",
     unavailableLabel: "CV coming soon"
@@ -73,23 +87,32 @@ export const navItems: NavItem[] = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
+  { id: "cv", label: "CV" },
   { id: "contact", label: "Contact" }
 ];
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Frontend Engineering",
+    title: "Frontend Development",
     description:
       "Building accessible, responsive interfaces with a strong focus on detail and performance.",
     icon: Code2,
-    skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js"]
+    skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Next.js", "TypeScript", "Tailwind CSS"]
   },
   {
-    title: "Backend & Data",
+    title: "Backend Development",
     description:
-      "Designing APIs, authentication flows and data models for full-stack applications.",
+      "Designing APIs and authentication workflows for practical full-stack applications.",
     icon: Server,
-    skills: ["Node.js", "Express", "MongoDB", "Mongoose", "Python"]
+    skills: ["Node.js", "Python", "REST APIs", "Authentication", "Authorization"]
+  },
+  {
+    title: "Database",
+    description:
+      "Working with document and relational databases to structure application data.",
+    icon: Database,
+    skills: ["MongoDB", "Mongoose", "PostgreSQL"]
   },
   {
     title: "AI Engineering",
@@ -97,12 +120,22 @@ export const skillGroups: SkillGroup[] = [
       "Exploring local language models, prompting and agent-style workflows for practical tools.",
     icon: BrainCircuit,
     skills: [
-      "AI Engineering",
-      "Ollama",
-      "Large Language Models",
+      "AI Applications",
+      "RAG",
       "AI Agents",
-      "Prompt Design"
+      "MCP",
+      "Prompt Engineering",
+      "Ollama",
+      "Qwen2.5-Coder 7B",
+      "Local AI Development"
     ]
+  },
+  {
+    title: "Tools & Technologies",
+    description:
+      "The development tools and environments used to build, test and refine projects.",
+    icon: Wrench,
+    skills: ["Git", "GitHub", "VS Code", "Linux", "Ubuntu", "npm"]
   }
 ];
 
@@ -110,10 +143,9 @@ export const toolbelt: string[] = [
   "Git",
   "GitHub",
   "VS Code",
-  "Streamlit",
-  "Vite",
-  "REST APIs",
-  "MongoDB Atlas"
+  "Linux",
+  "Ubuntu",
+  "npm"
 ];
 
 export const projects: Project[] = [
@@ -152,41 +184,77 @@ export const projects: Project[] = [
     icon: GraduationCap
   },
   {
-    id: "freshman-exam-archive",
+    id: "aquapulse",
     number: "03",
-    name: "Freshman Exam Archive",
-    category: "Educational Technology",
+    name: "AquaPulse",
+    category: "AI-Powered Community Water Platform",
     status: "In development",
     summary:
-      "An educational platform for organizing university freshman examinations, books and learning resources in one structured archive.",
+      "An AI-powered community water platform concept focused on presenting water information and supporting community access through practical digital workflows.",
     features: [
-      "Freshman exam archive",
-      "Books & learning resources",
-      "Organized study material"
+      "Community water information",
+      "AI-assisted platform workflows",
+      "Responsive web experience"
     ],
-    technologies: ["React", "Vite", "JavaScript", "Node.js"],
+    technologies: ["Web technologies", "AI-assisted workflows"],
     icon: Laptop
+  },
+  {
+    id: "portfolio",
+    number: "04",
+    name: "Personal Developer Portfolio",
+    category: "Portfolio & Professional Profile",
+    status: "In development",
+    summary:
+      "A responsive personal portfolio that presents my skills, projects, education and certificates in a dark walnut and gold visual identity.",
+    features: [
+      "Responsive portfolio sections",
+      "Professional CV and print view",
+      "Project and certification presentation"
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    icon: Code2
   }
 ];
 
 export const education: EducationItem[] = [
   {
-    degree: "BSc in Computer Science",
+    degree: "Bachelor's Studies in Computer Science",
     school: "Ambo University",
-    period: "In progress",
-    status: "Current",
+    period: "Third-Year Student",
+    status: "In progress",
     description:
-      "Studying programming, software development, algorithms, databases and modern computing, with a focus on building practical software."
-  },
-  {
-    degree: "AI Engineering & Web Development",
-    school: "Self-directed learning",
-    period: "Ongoing",
-    status: "Continuous",
-    description:
-      "Independent study across full-stack web development, local language models, retrieval workflows and AI agent patterns."
+      "Studying Computer Science, software development, algorithms, databases and modern computing while building practical full-stack and AI projects."
   }
 ];
+
+export const certifications: Certification[] = [
+  {
+    title: "AI Engineering Bootcamp: Apps, RAG, Agents & MCP",
+    provider: "Udemy",
+    instructor: "Arjun Vaid, School of AI",
+    duration: "21 Total Hours",
+    completed: "November 30, 2026",
+    certificateId: "UC-5914b55f-9c75-49d5-962e-f8f155a7f650",
+    verificationUrl:
+      "https://ude.my/UC-5914b55f-9c75-49d5-962e-f8f155a7f650",
+    image: "/images/UC-5914b55f-9c75-49d5-962e-f8f155a7f650.jpg"
+  },
+  {
+    title: "JavaScript, jQuery & TypeScript: Full-Stack Web Development",
+    provider: "Udemy",
+    instructor: "Sara Academy",
+    duration: "6 Total Hours",
+    completed: "November 17, 2026",
+    certificateId: "UC-f51322ed-cf93-469e-a730-14d37583d110",
+    verificationUrl:
+      "https://ude.my/UC-f51322ed-cf93-469e-a730-14d37583d110",
+    image: "/images/UC-f51322ed-cf93-469e-a730-14d37583d110.jpg"
+  }
+];
+
+export const professionalSummary =
+  "Third-year Computer Science student at Ambo University and aspiring Full-Stack Web Developer with growing expertise in AI engineering. Practical experience developing responsive web applications, REST-based software workflows, authentication concepts and AI-powered tools using modern frontend, backend and local AI technologies. Independent project experience includes local coding assistants, RAG and agent-oriented development, with a strong focus on software engineering fundamentals, continuous learning and building useful real-world solutions.";
 
 export const focusAreas: string[] = [
   "Building full-stack web applications from interface to database.",

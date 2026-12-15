@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Negasa Chala — Full-Stack Web Developer & AI Engineer";
+export const alt = "Negasa Chala — Full-Stack Web Developer & AI Engineering Enthusiast";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,11 +15,11 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           padding: "64px 72px",
-          backgroundColor: "#0b0806",
+          backgroundColor: "#211812",
           backgroundImage:
-            "radial-gradient(circle at 82% 8%, rgba(212,175,55,0.22) 0%, rgba(11,8,6,0) 55%), linear-gradient(150deg, #171009 0%, #0b0806 62%)",
-          color: "#f7f1e3",
-          fontFamily: "Georgia, serif"
+            "radial-gradient(circle at 82% 8%, rgba(212,175,99,0.2) 0%, rgba(33,24,18,0) 55%), linear-gradient(150deg, #302116 0%, #211812 68%)",
+          color: "#f5f0e7",
+          fontFamily: "Arial, sans-serif"
         }}
       >
         <div
@@ -44,20 +44,20 @@ export default function OpengraphImage() {
                 justifyContent: "center",
                 width: "64px",
                 height: "64px",
-                border: "1px solid rgba(212,175,55,0.5)",
-                color: "#f2dda3",
+                border: "1px solid rgba(212,175,99,0.5)",
+                color: "#e8c987",
                 fontSize: "24px"
               }}
             >
               NC
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "20px", color: "#f7f1e3" }}>Negasa Chala</span>
+              <span style={{ fontSize: "20px", color: "#f5f0e7" }}>Negasa Chala</span>
               <span
                 style={{
                   fontSize: "12px",
                   letterSpacing: "3px",
-                  color: "#b7ab99",
+                  color: "#a9a19a",
                   textTransform: "uppercase"
                 }}
               >
@@ -69,7 +69,7 @@ export default function OpengraphImage() {
             style={{
               fontSize: "12px",
               letterSpacing: "3px",
-              color: "#d4af37",
+              color: "#d4af63",
               textTransform: "uppercase"
             }}
           >
@@ -82,18 +82,18 @@ export default function OpengraphImage() {
             style={{
               fontSize: "15px",
               letterSpacing: "4px",
-              color: "#d4af37",
+              color: "#d4af63",
               textTransform: "uppercase"
             }}
           >
-            Full-Stack Web Developer &amp; AI Engineer
+            Full-Stack Web Developer &amp; AI Engineering Enthusiast
           </span>
           <span
             style={{
               fontSize: "76px",
               lineHeight: 1.05,
               letterSpacing: "-2px",
-              color: "#f7f1e3"
+              color: "#f5f0e7"
             }}
           >
             Building web products
@@ -103,7 +103,7 @@ export default function OpengraphImage() {
               fontSize: "76px",
               lineHeight: 1.05,
               letterSpacing: "-2px",
-              color: "#d4af37",
+              color: "#d4af63",
               fontStyle: "italic"
             }}
           >
@@ -118,13 +118,13 @@ export default function OpengraphImage() {
             justifyContent: "space-between",
             width: "100%",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(212,175,55,0.25)",
+            borderTop: "1px solid rgba(212,175,99,0.25)",
             fontSize: "16px",
-            color: "#b7ab99"
+            color: "#a9a19a"
           }}
         >
           <span>Computer Science · Ambo University</span>
-          <span style={{ color: "#f2dda3" }}>github.com/Negaach1</span>
+          <span style={{ color: "#e8c987" }}>github.com/Negaach1</span>
         </div>
       </div>
     ),

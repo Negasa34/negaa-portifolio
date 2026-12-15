@@ -55,7 +55,7 @@ export default function About() {
                 <span className="signature-line" aria-hidden="true" />
                 <span>
                   Negasa Chala
-                  <small>Full-Stack Developer &amp; AI Engineer</small>
+                  <small>Full-Stack Developer · AI Engineering Enthusiast</small>
                 </span>
               </div>
             </div>

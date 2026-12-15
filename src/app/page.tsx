@@ -1,5 +1,7 @@
 import About from "@/components/About";
+import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
+import CV from "@/components/CV";
 import Education from "@/components/Education";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -12,7 +14,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.fullName,
-  jobTitle: "Full-Stack Web Developer & AI Engineer",
+  jobTitle: profile.title,
   description:
     "Computer Science student at Ambo University building full-stack web applications and AI tools.",
   url: profile.github,
@@ -41,6 +43,8 @@ export default function Home() {
         <Skills />
         <Projects />
         <Education />
+        <Certifications />
+        <CV />
         <Contact />
       </main>
 

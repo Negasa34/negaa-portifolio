@@ -17,7 +17,7 @@ export default function Projects() {
                 <span className="gold-text">built with intent.</span>
               </>
             }
-            description="Three projects across AI tooling, online learning and educational resources. Each one is actively being built — links appear only when there is something real to visit."
+            description="Four projects across local AI tooling, online learning, community water technology and this developer portfolio. Each project is identified honestly, including work that remains under development."
           />
         </Reveal>
 

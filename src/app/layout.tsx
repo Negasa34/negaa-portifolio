@@ -1,24 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
 import { profile } from "@/lib/data";
 import "./globals.css";
 
-const display = Playfair_Display({
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap"
+});
+
+const body = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap"
+});
+
+const editorial = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
   style: ["normal", "italic"]
 });
 
-const body = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap"
-});
-
-const title = `${profile.fullName} — Full-Stack Web Developer & AI Engineer`;
+const title = `${profile.fullName} — Full-Stack Web Developer & AI Engineering Enthusiast`;
 const description =
-  "Negasa Chala is a Full-Stack Web Developer and AI Engineer from Ethiopia, studying Computer Science at Ambo University. Building modern web applications and intelligent AI tools.";
+  "Negasa Chala is a Full-Stack Web Developer and AI Engineering Enthusiast from Ethiopia, studying Computer Science at Ambo University and building modern web applications and practical AI tools.";
 
 // Set NEXT_PUBLIC_SITE_URL to the production domain at deploy time so that
 // the generated Open Graph image resolves to an absolute URL.
@@ -34,7 +40,7 @@ export const metadata: Metadata = {
   keywords: [
     "Negasa Chala",
     "Full-Stack Developer",
-    "AI Engineer",
+    "AI Engineering Enthusiast",
     "Web Developer Ethiopia",
     "Ambo University",
     "React",
@@ -67,12 +73,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "Full-Stack Web Developer & AI Engineer. Building modern web applications and intelligent AI tools."
+      "Full-Stack Web Developer and AI Engineering Enthusiast. Building modern web applications and practical AI tools."
   }
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080604",
+  themeColor: "#211812",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1
@@ -84,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${editorial.variable}`}>
       <body>
         <a href="#home" className="skip-link">
           Skip to content

@@ -7,8 +7,10 @@ import {
   Copy,
   Github,
   GraduationCap,
+  Linkedin,
   Mail,
   MapPin,
+  Phone,
   Send
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
@@ -103,7 +105,7 @@ export default function Contact() {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            kicker="05 / Contact"
+            kicker="07 / Contact"
             title={
               <>
                 Have an idea?
@@ -246,6 +248,22 @@ export default function Contact() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
 
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-link"
+                >
+                  <span className="contact-icon">
+                    <Linkedin size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <small>LinkedIn</small>
+                    Negasa Chala
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+
                 <a href={`mailto:${profile.email}`} className="contact-link">
                   <span className="contact-icon">
                     <Mail size={18} aria-hidden="true" />
@@ -256,6 +274,23 @@ export default function Contact() {
                   </span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
+
+                {profile.phones.map((phone, index) => (
+                  <a
+                    className="contact-link"
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    key={phone}
+                  >
+                    <span className="contact-icon">
+                      <Phone size={18} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <small>{index === 0 ? "Phone" : "Alternative phone"}</small>
+                      {phone}
+                    </span>
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </Reveal>
 

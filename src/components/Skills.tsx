@@ -1,7 +1,6 @@
-import { Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import { skillGroups, toolbelt } from "@/lib/data";
+import { skillGroups } from "@/lib/data";
 
 export default function Skills() {
   return (
@@ -46,19 +45,6 @@ export default function Skills() {
           })}
         </div>
 
-        <Reveal delay={120}>
-          <div className="toolbelt">
-            <span className="toolbelt-label">
-              <Sparkles size={14} aria-hidden="true" />
-              Also working with
-            </span>
-            <ul>
-              {toolbelt.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

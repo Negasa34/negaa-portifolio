@@ -17,7 +17,7 @@ export default function Education() {
                 <span className="gold-text">continuous practice.</span>
               </>
             }
-            description="A formal foundation in computer science, paired with deliberate self-directed study in modern web development and AI engineering."
+            description="Formal third-year study in Computer Science at Ambo University, paired with deliberate independent work in modern web development and AI engineering."
           />
         </Reveal>
 

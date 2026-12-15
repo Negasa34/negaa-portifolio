@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { profile } from "@/lib/data";
@@ -38,11 +38,11 @@ export default function Hero() {
           <Reveal delay={300}>
             <div className="hero-actions">
               <a href="#projects" className="btn btn-gold">
-                Explore my work
+                View Projects
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
               <a href="#contact" className="btn btn-outline">
-                Get in touch
+                Contact Me
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               {profile.cv.available ? (
@@ -71,6 +71,22 @@ export default function Hero() {
             </div>
           </Reveal>
 
+          <Reveal delay={340}>
+            <div className="hero-socials" role="group" aria-label="Social profiles">
+              <span>Find me on</span>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                <Github size={16} aria-hidden="true" />
+                GitHub
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <Linkedin size={16} aria-hidden="true" />
+                LinkedIn
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
+
           <Reveal delay={380}>
             <dl className="hero-meta">
               <div className="meta-item">
@@ -83,7 +99,7 @@ export default function Hero() {
               </div>
               <div className="meta-item">
                 <dt>Featured builds</dt>
-                <dd>03 Projects</dd>
+                <dd>04 Projects</dd>
               </div>
             </dl>
           </Reveal>

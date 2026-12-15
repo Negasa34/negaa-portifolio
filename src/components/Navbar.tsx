@@ -10,6 +10,7 @@ export default function Navbar() {
   const [progress, setProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("home");
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -60,11 +61,28 @@ export default function Navbar() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const links = Array.from(
+      menuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []
+    );
+    links[0]?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab" && links.length > 0) {
+        const first = links[0];
+        const last = links[links.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
       }
     };
 
@@ -122,7 +140,7 @@ export default function Navbar() {
           type="button"
           className="menu-toggle"
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls={open ? "mobile-menu" : undefined}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((current) => !current)}
         >
@@ -135,7 +153,7 @@ export default function Navbar() {
       </div>
 
       {open ? (
-        <div className="mobile-panel" id="mobile-menu">
+        <div className="mobile-panel" id="mobile-menu" ref={menuRef}>
           <nav className="mobile-nav" aria-label="Mobile navigation">
             {navItems.map((item, index) => (
               <a

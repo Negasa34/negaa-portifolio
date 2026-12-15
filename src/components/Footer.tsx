@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Github, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { navItems, profile } from "@/lib/data";
 
 export default function Footer() {
@@ -43,6 +43,13 @@ export default function Footer() {
                 <a href={profile.github} target="_blank" rel="noopener noreferrer">
                   <Github size={15} aria-hidden="true" />
                   GitHub
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Linkedin size={15} aria-hidden="true" />
+                  LinkedIn
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </li>
